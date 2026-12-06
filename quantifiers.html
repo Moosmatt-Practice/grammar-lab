@@ -19,7 +19,19 @@ function hint(){let q=queue[index];let msg=q.station==='Count it!'?'Can you coun
 function answer(btn){if(locked)return;locked=true;let q=queue[index],chosen=btn.dataset.opt,ok=chosen===q.answer;if(ok)score++;else errors.push(q);document.querySelectorAll('.answer').forEach(b=>{b.disabled=true;if(b.dataset.opt===q.answer)b.classList.add('correct');else if(b===btn)b.classList.add('wrong')});document.getElementById('fb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'✓ Well done!':'↻ Not quite!'}</b><p>${escapeHtml(q.why)}</p></div><p><button class="primary" onclick="next()">${index===queue.length-1?'See my result':'Next question →'}</button></p>`}
 function next(){index++;if(index<queue.length)renderQuestion();else finish()}
 function finish(){let data=load();data.rounds=(data.rounds||0)+1;if(station==='Final challenge')data.best=Math.max(data.best||0,score);save(data);app.innerHTML=`<section class="panel"><span class="eyebrow">ROUND COMPLETE</span><h1>${score}/${queue.length} correct 🎉</h1><div class="progress"><div class="bar" style="width:${score/queue.length*100}%"></div></div><p>${score===queue.length?'Excellent! Try another round to keep your skills sharp.':score>=queue.length*.7?'Good progress! Another round will help you improve.':'Keep practising. Read the feedback and try again!'}</p><p>${errors.length?`You missed ${errors.length} question(s). Review them in another round.`:'You answered everything correctly.'}</p><button class="primary" onclick="start(station)">Try new questions ↻</button> <button class="secondary" onclick="selectLevel(level)">All stations</button></section>`}
-document.getElementById('home').onclick=home;home();
+const homeButton = document.getElementById('home');
+homeButton.textContent = '← Choose level';
+homeButton.onclick = home;
+
+function updateHomeButton() {
+  homeButton.style.display = level === null ? 'none' : '';
+}
+
+const navigationObserver = new MutationObserver(updateHomeButton);
+navigationObserver.observe(app, {childList: true, subtree: true});
+
+home();
+updateHomeButton();
 </script>
 <div style="max-width:1000px;margin:20px auto;padding:0 20px;">
   <a href="https://moosmatt-practice.github.io/grammar-lab/"
