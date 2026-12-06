@@ -20,4 +20,12 @@ function answer(btn){if(locked)return;locked=true;let q=queue[index],chosen=btn.
 function next(){index++;if(index<queue.length)renderQuestion();else finish()}
 function finish(){let data=load();data.rounds=(data.rounds||0)+1;if(station==='Final challenge')data.best=Math.max(data.best||0,score);save(data);app.innerHTML=`<section class="panel"><span class="eyebrow">ROUND COMPLETE</span><h1>${score}/${queue.length} correct 🎉</h1><div class="progress"><div class="bar" style="width:${score/queue.length*100}%"></div></div><p>${score===queue.length?'Excellent! Try another round to keep your skills sharp.':score>=queue.length*.7?'Good progress! Another round will help you improve.':'Keep practising. Read the feedback and try again!'}</p><p>${errors.length?`You missed ${errors.length} question(s). Review them in another round.`:'You answered everything correctly.'}</p><button class="primary" onclick="start(station)">Try new questions ↻</button> <button class="secondary" onclick="selectLevel(level)">All stations</button></section>`}
 document.getElementById('home').onclick=home;home();
-</script></body></html>
+</script>
+<div style="max-width:1000px;margin:20px auto;padding:0 20px;">
+  <a href="https://moosmatt-practice.github.io/grammar-lab/"
+     style="display:inline-block;padding:12px 18px;background:#203044;color:white;border-radius:10px;text-decoration:none;font-weight:600;">
+    &larr; Back to Grammar Lab
+  </a>
+</div>
+</body>
+</html>
