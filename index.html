@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Lab | Moosmatt</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Arial, sans-serif;
+  background: #f5f7fc;
+  color: #203044;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 24px;
+}
+
+header {
+  text-align: center;
+  padding: 30px 0 40px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #64748b;
+}
+
+h1 {
+  font-size: clamp(36px, 6vw, 56px);
+  margin: 12px 0;
+}
+
+.subtitle {
+  font-size: 19px;
+  color: #52637b;
+}
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 6px 20px rgba(32,48,68,0.07);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(32,48,68,0.13);
+}
+
+.card:focus-visible {
+  outline: 3px solid #365cc5;
+  outline-offset: 4px;
+}
+
+.emoji {
+  font-size: 46px;
+}
+
+h2 {
+  font-size: 25px;
+  margin: 16px 0 8px;
+}
+
+.level {
+  font-size: 14px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #52637b;
+  flex-grow: 1;
+}
+
+.button {
+  display: block;
+  text-align: center;
+  padding: 15px;
+  border-radius: 12px;
+  color: white;
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+.quantifiers {
+  border-top: 6px solid #087f75;
+}
+
+.quantifiers .button {
+  background: #087f75;
+}
+
+.passive {
+  border-top: 6px solid #365cc5;
+}
+
+.passive .button {
+  background: #365cc5;
+}
+
+footer {
+  text-align: center;
+  margin-top: 50px;
+  color: #64748b;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+  <header>
+    <div class="eyebrow">
+      MOOSMATT · ENGLISH PRACTICE
+    </div>
+    <h1>Grammar Lab</h1>
+    <p class="subtitle">
+      Choose a topic and start practising!
+    </p>
+  </header>
+
+  <section class="topics">
+
+    <a class="card quantifiers" href="quantifiers.html">
+      <div class="emoji">🍳</div>
+      <h2>Quantifiers Kitchen</h2>
+      <div class="level">LEVELS A &amp; BC</div>
+      <p class="description">
+        Countable and uncountable nouns,
+        some, any, much, many and more.
+      </p>
+      <span class="button">
+        Start practising &rarr;
+      </span>
+    </a>
+
+    <a class="card passive"
+       href="https://moosmatt-practice.github.io/passive-voice-lab/">
+      <div class="emoji">⚙️</div>
+      <h2>Passive Voice Lab</h2>
+      <div class="level">LEVEL A</div>
+      <p class="description">
+        Practise forming and using
+        the passive voice.
+      </p>
+      <span class="button">
+        Start practising &rarr;
+      </span>
+    </a>
+
+  </section>
+
+  <footer>
+    Practise. Improve. Succeed.
+    <br><br>
+    Moosmatt · Grammar Lab
+  </footer>
+
+</main>
+</body>
+</html>
